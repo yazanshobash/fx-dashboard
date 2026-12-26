@@ -1,2 +1,2 @@
-// بعد رفع البيانات ضع هنا رابط الملف المشفر (يظهر لك بدليل النشر). مثال:
-// window.FX_DATA_URL = "https://raw.githubusercontent.com/USER/REPO/data/data.enc.json";
+// رابط البيانات المشفّرة (تتحدّث كل 5 دقائق من جهازك)
+window.FX_DATA_URL = "https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json";
