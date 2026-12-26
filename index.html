@@ -9,111 +9,153 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
-:root{--bg:#0a0f1c;--card:#111a2e;--line:#1e2b47;--tx:#e8eefb;--mut:#8a98b8;--g:#22c55e;--r:#ef4444;--y:#f5b942;--b:#4f8cff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,sans-serif;padding:14px 14px 40px;max-width:1100px;margin-inline:auto}
-h1{font-size:1.4rem;margin:0;font-weight:800}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;font-size:.82rem;color:var(--mut)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--g)}.dot.off{background:var(--y)}.dot.bad{background:var(--r)}
-.sec{font-size:1.05rem;font-weight:700;margin:22px 0 8px}.sec small{color:var(--mut);font-weight:400;margin-inline-start:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:8px 0}
-.card.buy{border:2px solid var(--g)}.card.sell{border:2px solid var(--r)}
-.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.92rem}.row:last-child{border:0}
-.row b,.num{direction:ltr;unicode-bidi:plaintext}
-.chip{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:99px;margin-inline-end:4px}
-.up{background:rgba(34,197,94,.15);color:var(--g)}.dn{background:rgba(239,68,68,.15);color:var(--r)}.no{background:rgba(138,152,184,.15);color:var(--mut)}
-.buyc{background:var(--g);color:#06210f}.sellc{background:var(--r);color:#2b0606}
-.big{font-size:1.15rem;font-weight:800}
-.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
-.bx{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.bx span{display:block;color:var(--mut);font-size:.75rem}.bx b{font-size:1.1rem;direction:ltr;display:block;text-align:right}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media(min-width:640px){.boxes{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr)}}
-.mc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.mc .n{font-weight:700;font-size:.92rem}.mc .s{color:var(--mut);font-size:.7rem}.mc .p{font-size:1.05rem;font-weight:800;margin:4px 0;direction:ltr;text-align:right}
-.st{display:inline-block;padding:4px 10px;border-radius:10px;font-size:.82rem;font-weight:700}.ok{background:rgba(34,197,94,.15);color:var(--g)}.mid{background:rgba(245,185,66,.15);color:var(--y)}.bad{background:rgba(239,68,68,.15);color:var(--r)}
-.warn{background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.4);color:var(--y);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.9rem}
-.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:var(--r)}
-table{width:100%;border-collapse:collapse;font-size:.82rem}th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500}td.n{direction:ltr;text-align:right}
-.scroll{overflow-x:auto}
-.mono{font-size:.72rem;color:var(--mut);white-space:pre-wrap;direction:ltr;text-align:left}
-#lock{max-width:360px;margin:18vh auto 0;text-align:center}
-input,button{font-family:inherit;font-size:1rem;border-radius:12px;border:1px solid var(--line);padding:12px;width:100%;margin-top:10px;background:var(--card);color:var(--tx)}
-button{background:#2563eb;color:#fff;border:0;font-weight:700;cursor:pointer}
-label{display:block;margin-top:8px;color:var(--mut);font-size:.85rem}label input{width:auto;margin-inline-end:6px}
+:root{--bg:#0a0f1c;--card:#111a2e;--line:#22304f;--tx:#f1f5fd;--mut:#a3b0cc;--g:#22c55e;--r:#ef4444;--y:#f5b942;--b:#2563eb}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',system-ui,sans-serif;font-size:17px;line-height:1.5;padding-bottom:84px}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hdr h1{font-size:1.25rem;margin:0;font-weight:800}
+.pill{font-size:.8rem;padding:5px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.ok{color:var(--g);border-color:rgba(34,197,94,.5)}.pill.bad{color:var(--y);border-color:rgba(245,185,66,.5)}
+h2{font-size:1.1rem;margin:20px 0 8px;font-weight:800}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.none{text-align:center;padding:26px 14px}.none .big{font-size:1.5rem;font-weight:800;color:var(--y)}.none p{color:var(--mut);margin:6px 0 0}
+.warn{background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.5);color:var(--y);border-radius:14px;padding:12px;margin:10px 0;font-size:.95rem}
+.sig{border:2px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;background:var(--card)}
+.sig.buy{border-color:var(--g)}.sig.sell{border-color:var(--r)}
+.sig .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dir{font-size:1.25rem;font-weight:800;padding:6px 16px;border-radius:99px}
+.buy .dir{background:var(--g);color:#052e13}.sell .dir{background:var(--r);color:#fff}
+.nm{font-size:1.25rem;font-weight:800}.tf{color:var(--mut);font-size:.9rem}
+.state{margin:10px 0;padding:8px 12px;border-radius:12px;font-weight:700;font-size:.95rem}
+.state.ok{background:rgba(34,197,94,.15);color:var(--g)}.state.mid{background:rgba(245,185,66,.15);color:var(--y)}.state.late{background:rgba(239,68,68,.15);color:#ff8a8a}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.line .l{display:block}.line .l small{color:var(--mut);font-weight:400}.line .l em{display:block;font-style:normal;color:var(--mut);font-size:.8rem}
+.line b{font-size:1.45rem;direction:ltr;font-weight:800;padding:6px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.line.red b{color:#ff7b7b}.line.green b{color:#5be08a}
+.foot{color:var(--mut);font-size:.85rem;margin-top:8px}
+details{margin:10px 0}summary{cursor:pointer;color:var(--mut);padding:8px 0}
+ol{margin:6px 0;padding-inline-start:22px}ol li{margin:6px 0}
+.mini{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}.mini:last-child{border:0}
+.mini b{direction:ltr;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.mc .n{font-weight:700}.mc .p{font-size:1.1rem;font-weight:800;direction:ltr;text-align:right;margin:2px 0}
+.up{color:var(--g)}.dn{color:#ff7b7b}.mut{color:var(--mut)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}.stat span{display:block;color:var(--mut);font-size:.8rem}.stat b{font-size:1.3rem;direction:ltr;display:block;text-align:right}
+nav{position:fixed;bottom:0;inset-inline:0;background:#0d1527;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;padding:10px 4px 8px;cursor:pointer}
+nav button .i{display:block;font-size:1.35rem}nav button.on{color:#fff;font-weight:800;border-top:3px solid var(--b);margin-top:-1px}
+#toast{position:fixed;bottom:96px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#111;padding:8px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+#toast.s{opacity:1}
+#lock{max-width:360px;margin:16vh auto 0;text-align:center;padding:0 16px}
+input,button.go{font-family:inherit;font-size:1.05rem;border-radius:14px;border:1px solid var(--line);padding:14px;width:100%;margin-top:10px;background:var(--card);color:var(--tx)}
+button.go{background:var(--b);border:0;font-weight:800;color:#fff;cursor:pointer}
+label{display:block;margin-top:10px;color:var(--mut);font-size:.9rem}label input{width:auto;margin-inline-end:6px}
+.link{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;margin-top:18px;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="lock">
   <h1>🔒 محلل الفوركس</h1>
-  <p style="color:var(--mut)">أدخل كلمة السر لعرض البيانات</p>
+  <p style="color:var(--mut)">اكتب كلمة السر لتفتح الصفحة</p>
   <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password">
   <label><input id="rem" type="checkbox" checked>تذكّرني على هالجهاز</label>
-  <button id="go">دخول</button>
-  <div id="lockerr" class="warn err" style="display:none;margin-top:12px"></div>
+  <button class="go" id="go">دخول</button>
+  <div id="lockerr" class="warn" style="display:none"></div>
 </div>
-<div id="app" style="display:none"></div>
+<div id="app" hidden>
+  <div class="wrap">
+    <div class="hdr"><h1>📈 محلل الفوركس</h1><span class="pill" id="pill">...</span></div>
+    <div id="view"></div>
+  </div>
+  <nav id="nav">
+    <button data-t="now" class="on"><span class="i">🎯</span>الآن</button>
+    <button data-t="trades"><span class="i">📒</span>صفقاتي</button>
+    <button data-t="market"><span class="i">📊</span>السوق</button>
+    <button data-t="news"><span class="i">⚡</span>الأخبار</button>
+  </nav>
+</div>
+<div id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
 <script>
 const NAMES={XAUUSD:'الذهب',USTEC:'ناسداك 100',USOIL:'النفط الأمريكي',UKOIL:'نفط برنت',EURUSD:'يورو/دولار',GBPUSD:'باوند/دولار',USDJPY:'دولار/ين',USDCHF:'دولار/فرنك',AUDUSD:'أسترالي/دولار',NZDUSD:'نيوزلندي/دولار',USDCAD:'دولار/كندي',EURJPY:'يورو/ين',GBPJPY:'باوند/ين',EURGBP:'يورو/باوند'};
-const ORDER=Object.keys(NAMES), TFL={'1h':'ساعة','4h':'4 ساعات'};
-let KEY=null, PW=null, timer=null;
+const ORDER=Object.keys(NAMES), TFL={'30m':'نصف ساعة','1h':'ساعة','4h':'4 ساعات'};
+const PIP=s=>({XAUUSD:.1,USOIL:.01,UKOIL:.01,USTEC:1})[s]||(s.endsWith('JPY')?.01:.0001);
+const DIG=s=>({XAUUSD:2,USTEC:2,USOIL:3,UKOIL:3})[s]??(s.endsWith('JPY')?3:5);
+let KEY=null,PW=null,D=null,TAB='now',timer=null;
 const $=id=>document.getElementById(id), nm=s=>NAMES[s]||s;
-const fx=(v,d)=>v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fx=(v,d)=>v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const local=new URLSearchParams(location.search).has('local');
 async function derive(pw,o){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(o.salt),iterations:o.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function load(){
-  const r=await fetch((window.FX_DATA_URL||'data.enc.json')+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('ما لقيت البيانات بعد ('+r.status+')');
+  const url=(!local&&window.FX_DATA_URL)||'data.enc.json';
+  const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('ما لقيت البيانات بعد ('+r.status+')');
   const o=await r.json(); if(!KEY) KEY=await derive(PW,o);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},KEY,b64(o.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
 function ago(min){if(min==null)return '—';if(min<1)return 'الآن';if(min<60)return `قبل ${Math.round(min)} دقيقة`;if(min<1440)return `قبل ${(min/60).toFixed(1)} ساعة`;return `قبل ${(min/1440).toFixed(1)} يوم`}
-function sigCard(s){
-  const buy=s.side===1, dist=Math.abs(s.price-s.entry)/(s.atr||1);
-  const st=dist<=0.3?['ok','✅ ادخل الآن: السعر قريب من الدخول']:dist<=1?['mid','🟡 السعر ابتعد شوي. ادخل إذا ما فات كثير']:['bad','❌ فات وقت الدخول. انتظر إشارة جديدة'];
-  const bx=(l,v,c)=>`<div class="bx"><span>${l}</span><b style="color:${c||'inherit'}">${fx(v,s.digits)}</b></div>`;
-  return `<div class="card ${buy?'buy':'sell'}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-   <span class="chip ${buy?'buyc':'sellc'} big">${buy?'شراء BUY':'بيع SELL'}</span><b class="big">${nm(s.sym)}</b><span class="no chip">${TFL[s.tf]||s.tf}</span>
-   <span class="st ${st[0]}" style="margin-inline-start:auto">${st[1]}</span></div>
-   <div class="boxes">${bx('سعر الدخول',s.entry)}${bx('وقف الخسارة SL',s.sl,'var(--r)')}${bx('الهدف الأول TP',s.tp1,'var(--g)')}${bx('الهدف الثاني TP',s.tp2,'var(--g)')}</div>
-   <div style="color:var(--mut);font-size:.8rem;margin-top:8px">السعر الحالي <b class="num">${fx(s.price,s.digits)}</b> · تقييم ${s.score||'—'}/100 · شمعة ${s.bar.slice(5)} UTC</div></div>`}
-function acc(a){
-  const alive=a.heartbeat_age_min!=null&&a.heartbeat_age_min<3, cls=alive?'':'bad';
-  const hit=a.closed?Math.round(100*a.wins/a.closed)+'%':'—';
-  const tr=(rows,cols)=>`<div class="scroll"><table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c[2]||''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}</table></div>`;
-  const side=r=>r.side===1?'<span class="up chip">شراء</span>':'<span class="dn chip">بيع</span>';
-  const col=v=>`<b style="color:${v>0?'var(--g)':v<0?'var(--r)':'inherit'}">${v>0?'+':''}${v}</b>`;
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b class="big">حساب ${a.name}</b>
-   <span class="badge"><span class="dot ${alive?'':'bad'}"></span>${alive?(a.bot_mode==='trade'?'البوت شغّال (يتداول ديمو)':'البوت شغّال (محاكاة)'):'البوت متوقف · آخر نبضة '+ago(a.heartbeat_age_min)}</span></div>
-   ${a.guard?`<div class="warn err">⛔ ${a.guard}</div>`:''}
-   <div class="boxes"><div class="bx"><span>الرصيد</span><b>$${a.balance||'—'}</b></div><div class="bx"><span>الإكويتي</span><b>$${a.equity||'—'}</b></div>
-   <div class="bx"><span>صفقات مغلقة · نجاح</span><b>${a.closed} · ${hit}</b></div><div class="bx"><span>إجمالي الربح</span><b>${col(a.profit)}$ (${a.sumR}R)</b></div></div>
-   <div class="sec" style="font-size:.95rem">صفقات مفتوحة (${a.open.length})</div>${a.open.length?tr(a.open,[['الزوج',r=>r.symbol],['الاتجاه',side],['الفريم',r=>r.tf],['الدخول',r=>r.entry.toPrecision(7),'n'],['الاستراتيجية',r=>r.strategy]]):'<div style="color:var(--mut)">ما في صفقات مفتوحة</div>'}
-   <div class="sec" style="font-size:.95rem">آخر الصفقات المغلقة</div>${a.recent.length?tr(a.recent,[['الزوج',r=>r.symbol],['الاتجاه',side],['الاستراتيجية',r=>r.strategy],['الربح $',r=>col(r.profit),'n'],['R',r=>col(r.r),'n']]):'<div style="color:var(--mut)">لا شي بعد</div>'}
-   <details style="margin-top:10px"><summary style="color:var(--mut);cursor:pointer">سجل البوت</summary><div class="mono">${a.events.join('\n').replace(/</g,'&lt;')}</div></details></div>`}
-function render(d){
-  const ageMin=(Date.now()-new Date(d.generated).getTime())/60000, stale=ageMin>15;
-  const sigs=d.signals.slice().sort((a,b)=>(b.score||0)-(a.score||0));
-  const mk=ORDER.map(s=>d.market.find(m=>m.sym===s)).filter(Boolean).map(m=>`<div class="mc"><div class="n">${nm(m.sym)}</div><div class="s">${m.sym}</div><div class="p">${fx(m.price,m.digits)}</div>
-    <span class="chip ${m.trend==='up'?'up':'dn'}">${m.trend==='up'?'صاعد ▲':'هابط ▼'}</span><span class="chip no">ADX ${m.adx??'—'}</span></div>`).join('');
-  const nw=d.news.length?d.news.map(n=>`<div class="row"><span>${n.ccy} · ${n.title}</span><b>${n.time.slice(5)} UTC</b></div>`).join(''):'<div style="color:var(--mut)">لا أخبار قوية خلال 72 ساعة</div>';
-  $('app').innerHTML=`<div class="top"><h1>📈 محلل الفوركس</h1><span class="badge"><span class="dot ${stale?'off':''}"></span>آخر تحديث ${ago(ageMin)}</span></div>
-   ${stale?'<div class="warn">⚠️ البيانات قديمة: جهازك أو البرنامج متوقف. الأرقام تحت آخر لقطة وليست حية.</div>':''}
-   <div class="sec">🎯 الصفقات المقترحة <small>${sigs.length} إشارة · فريم ساعة و4 ساعات</small></div>
-   ${sigs.length?sigs.map(sigCard).join(''):'<div class="card" style="text-align:center"><b class="big" style="color:var(--y)">⛔ لا تدخل أي صفقة الآن</b><div style="color:var(--mut);margin-top:6px">ما في إشارة على أي زوج. الانتظار قرار صحيح.</div></div>'}
-   <div class="sec">الحسابات</div>${d.accounts.map(acc).join('')}
-   <div class="sec">نظرة على السوق <small>${d.source}</small></div><div class="grid">${mk}</div>
-   <div class="sec">⚡ أخبار قوية قادمة</div><div class="card">${nw}</div>
-   <p style="color:var(--mut);font-size:.75rem;margin-top:24px">أداة تحليل تعليمية، مو نصيحة مالية. الاستراتيجيات ما أثبتت ربحها بشكل ثابت. جرّب على الديمو فقط.</p>
-   <button id="out" style="background:var(--card);border:1px solid var(--line);margin-top:10px">تسجيل خروج</button>`;
-  $('out').onclick=()=>{localStorage.removeItem('fxpw');location.reload()};
-}
-async function tick(){try{render(await load())}catch(e){
-  if(!$('app').innerHTML){$('lockerr').textContent=(e.name==='OperationError')?'كلمة السر غلط':e.message;$('lockerr').style.display='block';$('lock').style.display='block';$('app').style.display='none';KEY=null}
-  else $('app').insertAdjacentHTML('afterbegin',`<div class="warn err">تعذّر التحديث: ${e.message}</div>`)}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),1400)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);toast('نُسخ: '+c.dataset.copy)}});
+
+function state(s){const d=Math.abs(s.price-s.entry)/(s.atr||1);
+  return d<=0.3?['ok','✅ ادخل الآن: السعر قريب من نقطة الدخول']:d<=1?['mid','🟡 السعر ابتعد شوي. ادخل بس إذا ما زال قريب']:['late','❌ فات وقت الدخول. لا تدخل']}
+function sig(s){
+  const buy=s.side===1,[cls,txt]=state(s),d=s.digits,risk=Math.abs(s.entry-s.sl),rr=risk?(Math.abs(s.tp2-s.entry)/risk):0;
+  const ln=(c,lab,sm,em,v)=>`<div class="line ${c}"><span class="l">${lab} <small>${sm}</small><em>${em}</em></span><b data-copy="${fx(v,d)}">${fx(v,d)}</b></div>`;
+  return `<div class="sig ${buy?'buy':'sell'}"><div class="hd"><span class="dir">${buy?'🟢 اشترِ':'🔴 بِع'}</span><span class="nm">${nm(s.sym)}</span><span class="tf">فريم ${TFL[s.tf]||s.tf}</span></div>
+  <div class="state ${cls}">${txt}</div>
+  ${ln('','ادخل عند السعر','(Entry)','السعر الحالي '+fx(s.price,d),s.entry)}
+  ${ln('red','وقف الخسارة','(Stop Loss)','لو وصل السعر هنا بتخرج بخسارة صغيرة',s.sl)}
+  ${ln('green','الهدف','(Take Profit)','لو وصل السعر هنا بتخرج بربح (حوالي '+rr.toFixed(1)+' أضعاف الخسارة)',s.tp2)}
+  ${s.lots?`<div class="line"><span class="l">حجم الصفقة المقترح<em>يخاطر بحوالي $${s.risk_usd} (1% من الرصيد)</em></span><b>${s.lots} لوت</b></div>`:''}
+  <div class="foot">تقييم الإشارة ${s.score||'—'} من 100 · ظهرت عند إغلاق شمعة ${s.bar.slice(5)} (UTC)</div></div>`}
+function viewNow(){
+  const all=D.signals.slice().sort((a,b)=>(b.score||0)-(a.score||0));
+  const good=all.filter(s=>Math.abs(s.price-s.entry)/(s.atr||1)<=1), late=all.filter(s=>!good.includes(s));
+  let h=`<h2>🎯 صفقات تقدر تدخلها الآن (${good.length})</h2>`;
+  h+=good.length?good.map(sig).join(''):`<div class="box none"><div class="big">⛔ لا تدخل أي صفقة الآن</div><p>ما في إشارة مناسبة هلق. الانتظار قرار صحيح. الصفحة بتتحدث لحالها، وأول ما تطلع إشارة بتظهر هون.</p></div>`;
+  if(late.length)h+=`<details><summary>إشارات فاتت (${late.length}) · لا تدخلها</summary>${late.map(sig).join('')}</details>`;
+  h+=`<details class="box"><summary>❓ كيف أدخل الصفقة من تطبيق MT5 بالتلفون؟</summary><ol>
+   <li>افتح تطبيق <b>MetaTrader 5</b> واختار حسابك.</li><li>اضغط على السعر المطلوب ثم <b>صفقة جديدة (New Order)</b>.</li>
+   <li>اكتب <b>الحجم (Volume)</b> المقترح فوق.</li><li>انسخ رقم <b>وقف الخسارة</b> بحقل Stop Loss، ورقم <b>الهدف</b> بحقل Take Profit (اضغط على الرقم هون لينسخ).</li>
+   <li>اضغط <b>بيع</b> أو <b>شراء</b> حسب الإشارة.</li></ol><div class="foot">لا تدخل أبداً بدون وقف خسارة.</div></details>`;
+  h+=`<div class="foot" style="margin-top:14px">⚠️ أداة تحليل تعليمية مو نصيحة مالية. الاستراتيجيات ما أثبتت ربحها بشكل ثابت. جرّب على الحساب التجريبي بس.</div>`;
+  return h}
+function pnl(t){const m=D.market.find(x=>x.sym===t.symbol);if(!m||m.price==null)return null;return (m.price-t.entry)/PIP(t.symbol)*t.side}
+function viewTrades(){
+  const a=D.accounts[0]; if(!a)return '<div class="box none">ما في حسابات</div>';
+  const wins=a.wins||0,lose=(a.closed||0)-wins, sign=a.profit>0?'+':'';
+  const open=a.open.map(t=>{const p=pnl(t),c=p>0?'up':p<0?'dn':'mut',m=D.market.find(x=>x.sym===t.symbol),d=DIG(t.symbol);
+    return `<div class="box"><div class="hd" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${t.side===1?'🟢 شراء':'🔴 بيع'}</b><b>${nm(t.symbol)}</b><span class="mut">${TFL[t.tf]||t.tf}</span></div>
+     <div class="mini"><span>دخلت عند</span><b>${fx(t.entry,d)}</b></div><div class="mini"><span>السعر الآن</span><b>${m?fx(m.price,d):'—'}</b></div>
+     <div class="mini"><span>النتيجة الآن</span><b class="${c}">${p==null?'—':(p>0?'+':'')+p.toFixed(1)+' نقطة'}</b></div>
+     <div class="mini"><span>وقف الخسارة / الهدف</span><b>${fx(t.sl,d)} / ${fx(t.tp,d)}</b></div></div>`}).join('');
+  const rec=a.recent.map(t=>`<div class="mini"><span>${t.profit>0?'✅':'❌'} ${nm(t.symbol)} ${t.side===1?'شراء':'بيع'}</span><b class="${t.profit>0?'up':'dn'}">${t.profit>0?'+':''}${t.profit}$</b></div>`).join('');
+  const alive=a.heartbeat_age_min!=null&&a.heartbeat_age_min<3;
+  return `<h2>📒 حساب البوت التجريبي</h2><div class="box"><div class="stat"><div><span>الرصيد</span><b>$${a.balance||'—'}</b></div><div><span>الرصيد مع الصفقات المفتوحة</span><b>$${a.equity||'—'}</b></div>
+   <div><span>صفقات منتهية</span><b>${a.closed}</b></div><div><span>رابحة / خاسرة</span><b>${wins} / ${lose}</b></div></div>
+   <div class="foot">مجموع الربح/الخسارة للصفقات المنتهية: <b class="${a.profit>0?'up':a.profit<0?'dn':''}">${sign}${a.profit}$</b> · ${alive?'🤖 البوت شغّال':'🤖 البوت متوقف (آخر نبضة '+ago(a.heartbeat_age_min)+')'}</div>
+   ${a.guard?`<div class="warn">⛔ ${a.guard}</div>`:''}</div>
+   <h2>صفقات مفتوحة (${a.open.length})</h2>${open||'<div class="box mut">ما في صفقات مفتوحة</div>'}
+   <h2>آخر الصفقات المنتهية</h2><div class="box">${rec||'<span class="mut">لا شي بعد</span>'}</div>
+   <div class="foot">البوت بيفتح هالصفقات لحاله على الحساب التجريبي، فما بدك تعمل فيها شي.</div>`}
+function viewMarket(){return `<h2>📊 الأسعار الحالية</h2><div class="grid">`+ORDER.map(s=>D.market.find(m=>m.sym===s)).filter(Boolean).map(m=>
+  `<div class="mc"><div class="n">${nm(m.sym)}</div><div class="p">${fx(m.price,m.digits)}</div><span class="${m.trend==='up'?'up':'dn'}">${m.trend==='up'?'▲ صاعد':'▼ هابط'}</span></div>`).join('')+`</div>
+  <div class="foot" style="margin-top:12px">الاتجاه محسوب على فريم 4 ساعات.</div>`}
+function viewNews(){return `<h2>⚡ أخبار قوية قادمة (72 ساعة)</h2><div class="box">`+(D.news.length?D.news.map(n=>`<div class="mini"><span>${n.ccy} · ${n.title}</span><b>${n.time.slice(5)} UTC</b></div>`).join('')+`<div class="foot">البوت بيوقف الدخول قبل وبعد هالأخبار بنص ساعة. تجنّب الدخول بالوقت هاد.</div>`:'<span class="mut">لا أخبار قوية قريبة</span>')+`</div>`}
+function render(){
+  const age=(Date.now()-new Date(D.generated).getTime())/60000, stale=age>15, a=D.accounts[0], alive=a&&a.heartbeat_age_min!=null&&a.heartbeat_age_min<3&&!stale;
+  $('pill').className='pill '+(stale?'bad':'ok'); $('pill').textContent=(stale?'⚠️ ':'● ')+ago(age);
+  let h=stale?`<div class="warn">⚠️ الصورة قديمة (${ago(age)}): جهازك مسكّر أو البرنامج متوقف. الأرقام تحت مو حية، لا تعتمد عليها للدخول.</div>`:'';
+  h+=({now:viewNow,trades:viewTrades,market:viewMarket,news:viewNews})[TAB]();
+  $('view').innerHTML=h}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));render();scrollTo(0,0)});
+async function tick(){try{D=await load();render()}catch(e){$('pill').className='pill bad';$('pill').textContent='⚠️ تعذّر التحديث'}}
 async function enter(){PW=$('pw').value;if(!PW)return;KEY=null;$('lockerr').style.display='none';
-  try{const d=await load();if($('rem').checked)localStorage.setItem('fxpw',PW);$('lock').style.display='none';$('app').style.display='block';render(d);clearInterval(timer);timer=setInterval(tick,60000)}
+  try{D=await load();if($('rem').checked)localStorage.setItem('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,60000)}
   catch(e){$('lockerr').textContent=(e.name==='OperationError')?'كلمة السر غلط':e.message;$('lockerr').style.display='block'}}
 $('go').onclick=enter;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 const saved=localStorage.getItem('fxpw');if(saved){$('pw').value=saved;enter()}
