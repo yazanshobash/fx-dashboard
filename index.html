@@ -63,6 +63,7 @@ label{display:block;margin-top:10px;color:var(--mut);font-size:.9rem}label input
   <label><input id="rem" type="checkbox" checked>تذكّرني على هالجهاز</label>
   <button class="go" id="go">دخول</button>
   <div id="lockerr" class="warn" style="display:none"></div>
+  <p id="diag" style="color:var(--mut);font-size:.75rem;margin-top:16px"></p>
 </div>
 <div id="app" hidden>
   <div class="wrap">
@@ -86,6 +87,12 @@ const ORDER=Object.keys(NAMES), TFL={'30m':'نصف ساعة','1h':'ساعة','4h
 const PIP=s=>({XAUUSD:.1,USOIL:.01,UKOIL:.01,USTEC:1,BTCUSD:1,ETHUSD:.1})[s]||(s.endsWith('JPY')?.01:.0001);
 const DIG=s=>({XAUUSD:2,USTEC:2,BTCUSD:2,ETHUSD:2,USOIL:3,UKOIL:3})[s]??(s.endsWith('JPY')?3:5);
 let KEY=null,PW=null,D=null,TAB='now',timer=null;
+const ST={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const diagTxt=()=>{const c=!!(window.crypto&&crypto.subtle), sc=window.isSecureContext, st=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return true}catch(e){return false}})();
+  return `تشخيص: التشفير ${c?'✅':'❌'} · اتصال آمن ${sc?'✅':'❌'} · تخزين ${st?'✅':'⚠️ ممنوع (عادي، بس ما رح يتذكّر الكلمة)'} · ${navigator.userAgent.includes('FB')||navigator.userAgent.includes('Instagram')||navigator.userAgent.includes('WhatsApp')?'⚠️ متصفح داخل تطبيق: افتح الرابط بـ Chrome/Safari':''}`};
+function showErr(t){const e=$('lockerr');e.textContent=t;e.style.display='block'}
+window.addEventListener('error',ev=>{if(!D)showErr('خطأ بالصفحة: '+(ev.message||'')+' — '+diagTxt())});
+window.addEventListener('unhandledrejection',ev=>{if(!D)showErr('خطأ: '+(ev.reason&&ev.reason.message||ev.reason)+' — '+diagTxt())});
 const $=id=>document.getElementById(id), nm=s=>NAMES[s]||s;
 const fx=(v,d)=>v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -188,11 +195,12 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{TAB=b.dataset
 async function tick(){try{D=await load();render()}catch(e){$('pill').className='pill bad';$('pill').textContent='⚠️ تعذّر التحديث'}}
 const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[‎‏‪-‮]/g,'').trim();
 async function enter(){PW=norm($('pw').value);if(!PW)return;KEY=null;$('lockerr').style.display='none';
-  try{D=await load();if($('rem').checked)localStorage.setItem('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,60000)}
-  catch(e){$('lockerr').textContent=(e.name==='OperationError')?'كلمة السر غلط. تأكد إن الكيبورد إنجليزي (مو عربي) وإن الأرقام 0-9. فعّل "إظهار الكلمة" لتشوف اللي كتبته.':e.message;$('lockerr').style.display='block'}}
+  try{D=await load();if($('rem').checked)ST.set('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,60000)}
+  catch(e){showErr((e.name==='OperationError')?'كلمة السر غلط. تأكد إن الكيبورد إنجليزي (مو عربي) وإن الأرقام 0-9. فعّل "إظهار الكلمة" لتشوف اللي كتبته.':('تعذّر الدخول: '+e.name+' - '+e.message+' | '+diagTxt()))}}
 $('show').onchange=()=>{$('pw').type=$('show').checked?'text':'password'};
 $('go').onclick=enter;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
-const saved=localStorage.getItem('fxpw');if(saved){$('pw').value=saved;enter()}
+const saved=ST.get('fxpw');if(saved){$('pw').value=saved;enter()}
+$('diag').textContent=diagTxt();
 </script>
 </body>
 </html>
