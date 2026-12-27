@@ -1,2 +1,5 @@
-// رابط البيانات المشفّرة (تتحدّث كل 5 دقائق من جهازك)
-window.FX_DATA_URL = "https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json";
+// مصادر البيانات المشفّرة بالترتيب (الأول: jsDelivr، الثاني: GitHub احتياط)
+window.FX_DATA_URLS = [
+  "https://cdn.jsdelivr.net/gh/yazanshobash/fx-dashboard@data/data.enc.json",
+  "https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json"
+];

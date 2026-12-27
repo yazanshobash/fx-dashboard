@@ -100,8 +100,11 @@ const local=new URLSearchParams(location.search).has('local');
 async function derive(pw,o){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(o.salt),iterations:o.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function load(){
-  const url=(!local&&window.FX_DATA_URL)||'data.enc.json';
-  const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('ما لقيت البيانات بعد ('+r.status+')');
+  const urls=local?['data.enc.json']:(window.FX_DATA_URLS||['https://cdn.jsdelivr.net/gh/yazanshobash/fx-dashboard@data/data.enc.json','https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json']);
+  const bucket=Math.floor(Date.now()/120000);               // نافذة دقيقتين: بدون ضغط على المصدر
+  let r=null,last='';
+  for(const u of urls){try{const x=await fetch(u+'?t='+bucket,{cache:'no-store'});if(x.ok){r=x;break}last=u.split('/')[2]+' → '+x.status}catch(e){last=u.split('/')[2]+' → '+e.message}}
+  if(!r) throw new Error('ما لقيت البيانات بعد ('+last+')');
   const o=await r.json(); if(!KEY) KEY=await derive(PW,o);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},KEY,b64(o.ct));
   return JSON.parse(new TextDecoder().decode(pt));
