@@ -59,6 +59,7 @@ label{display:block;margin-top:10px;color:var(--mut);font-size:.9rem}label input
   <h1>🔒 محلل الفوركس</h1>
   <p style="color:var(--mut)">اكتب كلمة السر لتفتح الصفحة</p>
   <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password">
+  <label><input id="show" type="checkbox">إظهار الكلمة (للتأكد من اللي كتبته)</label>
   <label><input id="rem" type="checkbox" checked>تذكّرني على هالجهاز</label>
   <button class="go" id="go">دخول</button>
   <div id="lockerr" class="warn" style="display:none"></div>
@@ -168,9 +169,11 @@ function render(){
   $('view').innerHTML=h}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));render();scrollTo(0,0)});
 async function tick(){try{D=await load();render()}catch(e){$('pill').className='pill bad';$('pill').textContent='⚠️ تعذّر التحديث'}}
-async function enter(){PW=$('pw').value;if(!PW)return;KEY=null;$('lockerr').style.display='none';
+const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[‎‏‪-‮]/g,'').trim();
+async function enter(){PW=norm($('pw').value);if(!PW)return;KEY=null;$('lockerr').style.display='none';
   try{D=await load();if($('rem').checked)localStorage.setItem('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,60000)}
-  catch(e){$('lockerr').textContent=(e.name==='OperationError')?'كلمة السر غلط':e.message;$('lockerr').style.display='block'}}
+  catch(e){$('lockerr').textContent=(e.name==='OperationError')?'كلمة السر غلط. تأكد إن الكيبورد إنجليزي (مو عربي) وإن الأرقام 0-9. فعّل "إظهار الكلمة" لتشوف اللي كتبته.':e.message;$('lockerr').style.display='block'}}
+$('show').onchange=()=>{$('pw').type=$('show').checked?'text':'password'};
 $('go').onclick=enter;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 const saved=localStorage.getItem('fxpw');if(saved){$('pw').value=saved;enter()}
 </script>
