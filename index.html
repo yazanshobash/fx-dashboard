@@ -80,10 +80,10 @@ label{display:block;margin-top:10px;color:var(--mut);font-size:.9rem}label input
 <div id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
 <script>
-const NAMES={XAUUSD:'الذهب',USTEC:'ناسداك 100',USOIL:'النفط الأمريكي',UKOIL:'نفط برنت',EURUSD:'يورو/دولار',GBPUSD:'باوند/دولار',USDJPY:'دولار/ين',USDCHF:'دولار/فرنك',AUDUSD:'أسترالي/دولار',NZDUSD:'نيوزلندي/دولار',USDCAD:'دولار/كندي',EURJPY:'يورو/ين',GBPJPY:'باوند/ين',EURGBP:'يورو/باوند'};
+const NAMES={XAUUSD:'الذهب',BTCUSD:'بيتكوين',ETHUSD:'إيثريوم',USTEC:'ناسداك 100',USOIL:'النفط الأمريكي',UKOIL:'نفط برنت',EURUSD:'يورو/دولار',GBPUSD:'باوند/دولار',USDJPY:'دولار/ين',USDCHF:'دولار/فرنك',AUDUSD:'أسترالي/دولار',NZDUSD:'نيوزلندي/دولار',USDCAD:'دولار/كندي',EURJPY:'يورو/ين',GBPJPY:'باوند/ين',EURGBP:'يورو/باوند'};
 const ORDER=Object.keys(NAMES), TFL={'30m':'نصف ساعة','1h':'ساعة','4h':'4 ساعات'};
-const PIP=s=>({XAUUSD:.1,USOIL:.01,UKOIL:.01,USTEC:1})[s]||(s.endsWith('JPY')?.01:.0001);
-const DIG=s=>({XAUUSD:2,USTEC:2,USOIL:3,UKOIL:3})[s]??(s.endsWith('JPY')?3:5);
+const PIP=s=>({XAUUSD:.1,USOIL:.01,UKOIL:.01,USTEC:1,BTCUSD:1,ETHUSD:.1})[s]||(s.endsWith('JPY')?.01:.0001);
+const DIG=s=>({XAUUSD:2,USTEC:2,BTCUSD:2,ETHUSD:2,USOIL:3,UKOIL:3})[s]??(s.endsWith('JPY')?3:5);
 let KEY=null,PW=null,D=null,TAB='now',timer=null;
 const $=id=>document.getElementById(id), nm=s=>NAMES[s]||s;
 const fx=(v,d)=>v==null?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:false});
@@ -153,6 +153,7 @@ function viewTest(){
    <div class="stat"><div><span>إشارات مقيّمة</span><b>${s.signals}</b></div><div><span>متوسط الربح لكل صفقة</span><b class="${o.avgR>0?'up':'dn'}">${o.avgR>0?'+':''}${o.avgR} R</b></div>
    <div><span>نسبة النجاح</span><b>${o['win%']}%</b></div><div><span>عامل الربح (PF)</span><b class="${o.PF>1?'up':'dn'}">${o.PF}</b></div></div>
    <div class="foot">R = مبلغ المخاطرة بالصفقة. رقم سالب = بالمتوسط خسارة بعد التكاليف. PF أقل من 1 = خسارة.</div></div>
+   ${(s.classes&&s.classes.length)?`<h2>حسب نوع السوق</h2><div class="box">${s.classes.map(x=>`<div class="mini"><span>${x.name}<br><small class="mut">${x.n} إشارة · نجاح ${x['win%']}%</small></span><span style="text-align:left"><b class="${x.avgR>0?'up':'dn'}" style="direction:ltr;display:block">${x.avgR>0?'+':''}${x.avgR} R</b><small class="mut">PF ${x.PF}</small></span></div>`).join('')}<div class="foot">⚠️ الإشارات بنفس اليوم مترابطة (استراتيجيات كثيرة بتدخل نفس الشمعة)، فالعدد الفعلي المستقل أقل بكثير من الرقم. لا تحكم من أسبوع واحد.</div></div>`:''}
    <div class="box"><b>حالة البوابة:</b><div class="foot" style="margin-top:6px">${s.gate}</div></div>
    <h2>الاستراتيجيات (${s.strategies.length})</h2><div class="box">${rows}</div>
    <details class="box"><summary>❓ شو معنى "واعدة" و"مرفوضة"؟</summary><div class="foot"><b>واعدة:</b> 30 صفقة افتراضية فأكثر وتوقع الربح أعلى من صفر بثقة 95%. هي الوحيدة اللي بتتحول لصفقات حقيقية.<br><b>مرفوضة:</b> 30 صفقة فأكثر وبثقة 95% بتخسر.<br><b>جمع بيانات:</b> لسا أقل من 30 صفقة، ما بنحكم.<br><b>غير حاسمة:</b> النتيجة قريبة من الصفر وما ينقال شي.</div></details>
