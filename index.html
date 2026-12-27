@@ -43,7 +43,7 @@ ol{margin:6px 0;padding-inline-start:22px}ol li{margin:6px 0}
 .up{color:var(--g)}.dn{color:#ff7b7b}.mut{color:var(--mut)}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}.stat span{display:block;color:var(--mut);font-size:.8rem}.stat b{font-size:1.3rem;direction:ltr;display:block;text-align:right}
 nav{position:fixed;bottom:0;inset-inline:0;background:#0d1527;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:.85rem;padding:10px 4px 8px;cursor:pointer}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:.78rem;padding:10px 4px 8px;cursor:pointer}
 nav button .i{display:block;font-size:1.35rem}nav button.on{color:#fff;font-weight:800;border-top:3px solid var(--b);margin-top:-1px}
 #toast{position:fixed;bottom:96px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#fff;color:#111;padding:8px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:9}
 #toast.s{opacity:1}
@@ -71,6 +71,7 @@ label{display:block;margin-top:10px;color:var(--mut);font-size:.9rem}label input
   <nav id="nav">
     <button data-t="now" class="on"><span class="i">🎯</span>الآن</button>
     <button data-t="trades"><span class="i">📒</span>صفقاتي</button>
+    <button data-t="test"><span class="i">🧪</span>الاختبار</button>
     <button data-t="market"><span class="i">📊</span>السوق</button>
     <button data-t="news"><span class="i">⚡</span>الأخبار</button>
   </nav>
@@ -142,6 +143,19 @@ function viewTrades(){
    <h2>صفقات مفتوحة (${a.open.length})</h2>${open||'<div class="box mut">ما في صفقات مفتوحة</div>'}
    <h2>آخر الصفقات المنتهية</h2><div class="box">${rec||'<span class="mut">لا شي بعد</span>'}</div>
    <div class="foot">البوت بيفتح هالصفقات لحاله على الحساب التجريبي، فما بدك تعمل فيها شي.</div>`}
+function viewTest(){
+  const s=D.shadow; if(!s)return '<div class="box none"><div class="big">🧪 الاختبار لسا ما بدأ</div><p>بيظهر هون أول ما ينحسب أول تقرير.</p></div>';
+  const V={'واعدة':['up','✅ واعدة'],'مرفوضة':['dn','❌ مرفوضة'],'جمع بيانات':['mut','⏳ جمع بيانات'],'غير حاسمة':['mut','➖ غير حاسمة']};
+  const o=s.overall, c=s.counts||{};
+  const rows=s.strategies.map(x=>{const v=V[x.verdict]||['mut',x.verdict];return `<div class="mini"><span>${x.strategy}<br><small class="mut">${x.n} إشارة · نجاح ${x.win||x['win%']}%</small></span><span style="text-align:left"><b class="${v[0]}">${v[1]}</b><br><small class="mut" style="direction:ltr;display:block">${x.avgR>0?'+':''}${x.avgR} R</small></span></div>`}).join('');
+  return `<h2>🧪 الاختبار الأمامي</h2><div class="box"><p style="margin:0 0 8px">بنقيس <b>كل إشارات كل الاستراتيجيات</b> بشكل افتراضي (بدون فلوس) على أسعار بعد <b>${s.cutoff}</b>، يعني على بيانات ما انستعملت بالبحث أبداً. البوت <b>ما بيدخل صفقة حقيقية</b> إلا إذا أثبتت الاستراتيجية نفسها هون.</p>
+   <div class="stat"><div><span>إشارات مقيّمة</span><b>${s.signals}</b></div><div><span>متوسط الربح لكل صفقة</span><b class="${o.avgR>0?'up':'dn'}">${o.avgR>0?'+':''}${o.avgR} R</b></div>
+   <div><span>نسبة النجاح</span><b>${o['win%']}%</b></div><div><span>عامل الربح (PF)</span><b class="${o.PF>1?'up':'dn'}">${o.PF}</b></div></div>
+   <div class="foot">R = مبلغ المخاطرة بالصفقة. رقم سالب = بالمتوسط خسارة بعد التكاليف. PF أقل من 1 = خسارة.</div></div>
+   <div class="box"><b>حالة البوابة:</b><div class="foot" style="margin-top:6px">${s.gate}</div></div>
+   <h2>الاستراتيجيات (${s.strategies.length})</h2><div class="box">${rows}</div>
+   <details class="box"><summary>❓ شو معنى "واعدة" و"مرفوضة"؟</summary><div class="foot"><b>واعدة:</b> 30 صفقة افتراضية فأكثر وتوقع الربح أعلى من صفر بثقة 95%. هي الوحيدة اللي بتتحول لصفقات حقيقية.<br><b>مرفوضة:</b> 30 صفقة فأكثر وبثقة 95% بتخسر.<br><b>جمع بيانات:</b> لسا أقل من 30 صفقة، ما بنحكم.<br><b>غير حاسمة:</b> النتيجة قريبة من الصفر وما ينقال شي.</div></details>
+   <div class="foot">آخر تحديث للاختبار: ${s.generated.replace('T',' ').slice(0,16)} UTC · بيتحدث كل 3 ساعات.</div>`}
 function viewMarket(){return `<h2>📊 الأسعار الحالية</h2><div class="grid">`+ORDER.map(s=>D.market.find(m=>m.sym===s)).filter(Boolean).map(m=>
   `<div class="mc"><div class="n">${nm(m.sym)}</div><div class="p">${fx(m.price,m.digits)}</div><span class="${m.trend==='up'?'up':'dn'}">${m.trend==='up'?'▲ صاعد':'▼ هابط'}</span></div>`).join('')+`</div>
   <div class="foot" style="margin-top:12px">الاتجاه محسوب على فريم 4 ساعات.</div>`}
@@ -150,7 +164,7 @@ function render(){
   const age=(Date.now()-new Date(D.generated).getTime())/60000, stale=age>15, a=D.accounts[0], alive=a&&a.heartbeat_age_min!=null&&a.heartbeat_age_min<3&&!stale;
   $('pill').className='pill '+(stale?'bad':'ok'); $('pill').textContent=(stale?'⚠️ ':'● ')+ago(age);
   let h=stale?`<div class="warn">⚠️ الصورة قديمة (${ago(age)}): جهازك مسكّر أو البرنامج متوقف. الأرقام تحت مو حية، لا تعتمد عليها للدخول.</div>`:'';
-  h+=({now:viewNow,trades:viewTrades,market:viewMarket,news:viewNews})[TAB]();
+  h+=({now:viewNow,trades:viewTrades,test:viewTest,market:viewMarket,news:viewNews})[TAB]();
   $('view').innerHTML=h}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));render();scrollTo(0,0)});
 async function tick(){try{D=await load();render()}catch(e){$('pill').className='pill bad';$('pill').textContent='⚠️ تعذّر التحديث'}}
