@@ -102,11 +102,13 @@ async function derive(pw,o){const m=await crypto.subtle.importKey('raw',new Text
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(o.salt),iterations:o.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function keyFor(o){if(!KEYS[o.salt])KEYS[o.salt]=await derive(PW,o);return KEYS[o.salt]}
 async function load(){
-  /* المباشر (GitHub raw) أولاً لأنه الأحدث؛ jsDelivr احتياط فقط (كاشه ممكن يكون قديم لساعات) */
-  const urls=local?['data.enc.json']:['https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json','https://cdn.jsdelivr.net/gh/yazanshobash/fx-dashboard@data/data.enc.json'];
-  const bucket=Math.floor(Date.now()/300000);               // نافذة 5 دقائق: نفس الرابط فيتخزّن بالـ CDN وما يضغط على المصدر
+  /* 1) واجهة GitHub API (حديثة، كاش دقيقة، حد 60 طلب/ساعة) 2) raw المباشر (كاش 5 د) 3) jsDelivr احتياط قديم */
+  const urls=local?[{u:'data.enc.json'}]:[
+    {u:'https://api.github.com/repos/yazanshobash/fx-dashboard/contents/data.enc.json?ref=data',h:{Accept:'application/vnd.github.raw+json'}},
+    {u:'https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json?t='+Math.floor(Date.now()/300000)},
+    {u:'https://cdn.jsdelivr.net/gh/yazanshobash/fx-dashboard@data/data.enc.json?t='+Math.floor(Date.now()/300000)}];
   let r=null,last='';SRC='';
-  for(const u of urls){try{const x=await fetch(u+'?t='+bucket);if(x.ok){r=x;SRC=(u.split('/')[2]||'local');break}last=u.split('/')[2]+' → '+x.status}catch(e){last=u.split('/')[2]+' → '+e.message}}
+  for(const c of urls){try{const x=await fetch(c.u,{headers:c.h||{}});if(x.ok){r=x;SRC=(c.u.split('/')[2]||'local');break}last=c.u.split('/')[2]+' → '+x.status}catch(e){last=(c.u.split('/')[2]||'')+' → '+e.message}}
   if(!r) throw new Error('ما لقيت البيانات بعد ('+last+')');
   const o=await r.json(); const key=await keyFor(o);
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.ct));
@@ -205,7 +207,7 @@ $('rf').onclick=async()=>{const b=$('rf');b.disabled=true;b.textContent='⏳ ج�
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)tick()});
 const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[‎‏‪-‮]/g,'').trim();
 async function enter(){PW=norm($('pw').value);if(!PW)return;for(const k in KEYS)delete KEYS[k];$('lockerr').style.display='none';
-  try{D=await load();if($('rem').checked)ST.set('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,45000)}
+  try{D=await load();if($('rem').checked)ST.set('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,180000)}
   catch(e){showErr((e.name==='OperationError')?'كلمة السر غلط. تأكد إن الكيبورد إنجليزي (مو عربي) وإن الأرقام 0-9. فعّل "إظهار الكلمة" لتشوف اللي كتبته.':('تعذّر الدخول: '+e.name+' - '+e.message+' | '+diagTxt()))}}
 $('show').onchange=()=>{$('pw').type=$('show').checked?'text':'password'};
 $('go').onclick=enter;$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
