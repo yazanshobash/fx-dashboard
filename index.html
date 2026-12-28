@@ -87,7 +87,7 @@ const NAMES={XAUUSD:'الذهب',BTCUSD:'بيتكوين',ETHUSD:'إيثريوم'
 const ORDER=Object.keys(NAMES), TFL={'30m':'نصف ساعة','1h':'ساعة','4h':'4 ساعات'};
 const PIP=s=>({XAUUSD:.1,USOIL:.01,UKOIL:.01,USTEC:1,BTCUSD:1,ETHUSD:.1})[s]||(s.endsWith('JPY')?.01:.0001);
 const DIG=s=>({XAUUSD:2,USTEC:2,BTCUSD:2,ETHUSD:2,USOIL:3,UKOIL:3})[s]??(s.endsWith('JPY')?3:5);
-let KEY=null,PW=null,D=null,TAB='now',timer=null;
+const KEYS={};let PW=null,D=null,TAB='now',timer=null,SRC='';
 const ST={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const diagTxt=()=>{const c=!!(window.crypto&&crypto.subtle), sc=window.isSecureContext, st=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return true}catch(e){return false}})();
   return `تشخيص: التشفير ${c?'✅':'❌'} · اتصال آمن ${sc?'✅':'❌'} · تخزين ${st?'✅':'⚠️ ممنوع (عادي، بس ما رح يتذكّر الكلمة)'} · ${navigator.userAgent.includes('FB')||navigator.userAgent.includes('Instagram')||navigator.userAgent.includes('WhatsApp')?'⚠️ متصفح داخل تطبيق: افتح الرابط بـ Chrome/Safari':''}`};
@@ -100,14 +100,16 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const local=new URLSearchParams(location.search).has('local');
 async function derive(pw,o){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(o.salt),iterations:o.iter,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function keyFor(o){if(!KEYS[o.salt])KEYS[o.salt]=await derive(PW,o);return KEYS[o.salt]}
 async function load(){
-  const urls=local?['data.enc.json']:(window.FX_DATA_URLS||['https://cdn.jsdelivr.net/gh/yazanshobash/fx-dashboard@data/data.enc.json','https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json']);
-  const bucket=Math.floor(Date.now()/120000);               // نافذة دقيقتين: بدون ضغط على المصدر
-  let r=null,last='';
-  for(const u of urls){try{const x=await fetch(u+'?t='+bucket,{cache:'no-store'});if(x.ok){r=x;break}last=u.split('/')[2]+' → '+x.status}catch(e){last=u.split('/')[2]+' → '+e.message}}
+  /* المباشر (GitHub raw) أولاً لأنه الأحدث؛ jsDelivr احتياط فقط (كاشه ممكن يكون قديم لساعات) */
+  const urls=local?['data.enc.json']:['https://raw.githubusercontent.com/yazanshobash/fx-dashboard/data/data.enc.json','https://cdn.jsdelivr.net/gh/yazanshobash/fx-dashboard@data/data.enc.json'];
+  const bucket=Math.floor(Date.now()/300000);               // نافذة 5 دقائق: نفس الرابط فيتخزّن بالـ CDN وما يضغط على المصدر
+  let r=null,last='';SRC='';
+  for(const u of urls){try{const x=await fetch(u+'?t='+bucket);if(x.ok){r=x;SRC=(u.split('/')[2]||'local');break}last=u.split('/')[2]+' → '+x.status}catch(e){last=u.split('/')[2]+' → '+e.message}}
   if(!r) throw new Error('ما لقيت البيانات بعد ('+last+')');
-  const o=await r.json(); if(!KEY) KEY=await derive(PW,o);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},KEY,b64(o.ct));
+  const o=await r.json(); const key=await keyFor(o);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
 function ago(min){if(min==null)return '—';if(min<1)return 'الآن';if(min<60)return `قبل ${Math.round(min)} دقيقة`;if(min<1440)return `قبل ${(min/60).toFixed(1)} ساعة`;return `قبل ${(min/1440).toFixed(1)} يوم`}
@@ -192,7 +194,8 @@ function viewNews(){return `<h2>⚡ أخبار قوية قادمة (72 ساعة)
 function render(){
   const age=(Date.now()-new Date(D.generated).getTime())/60000, stale=age>15, a=D.accounts[0], alive=a&&a.heartbeat_age_min!=null&&a.heartbeat_age_min<3&&!stale;
   $('pill').className='pill '+(stale?'bad':'ok'); $('pill').textContent=(stale?'⚠️ ':'● ')+ago(age);
-  let h=stale?`<div class="warn">⚠️ الصورة قديمة (${ago(age)}): جهازك مسكّر أو البرنامج متوقف. الأرقام تحت مو حية، لا تعتمد عليها للدخول.</div>`:'';
+  let h=(SRC.includes('jsdelivr'))?'<div class="warn">ℹ️ انجلبت البيانات من المصدر الاحتياطي (ممكن تكون أقدم). جرّب زر التحديث بعد شوي.</div>':'';
+  h+=stale?`<div class="warn">⚠️ الصورة قديمة (${ago(age)}): جهازك مسكّر أو البرنامج متوقف. الأرقام تحت مو حية، لا تعتمد عليها للدخول.</div>`:'';
   h+=({now:viewNow,trades:viewTrades,test:viewTest,crypto:viewCrypto,market:viewMarket,news:viewNews})[TAB]();
   $('view').innerHTML=h}
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));render();scrollTo(0,0)});
@@ -201,7 +204,7 @@ $('rf').onclick=async()=>{const b=$('rf');b.disabled=true;b.textContent='⏳ ج�
   if(ok){const m=(Date.now()-new Date(D.generated).getTime())/60000;toast(m<4?'تم التحديث ✅ البيانات حديثة':'تم التحديث. آخر لقطة من جهازك '+ago(m))}else toast('تعذّر التحديث، جرّب بعد شوي')};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)tick()});
 const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[‎‏‪-‮]/g,'').trim();
-async function enter(){PW=norm($('pw').value);if(!PW)return;KEY=null;$('lockerr').style.display='none';
+async function enter(){PW=norm($('pw').value);if(!PW)return;for(const k in KEYS)delete KEYS[k];$('lockerr').style.display='none';
   try{D=await load();if($('rem').checked)ST.set('fxpw',PW);$('lock').hidden=true;$('app').hidden=false;render();clearInterval(timer);timer=setInterval(tick,45000)}
   catch(e){showErr((e.name==='OperationError')?'كلمة السر غلط. تأكد إن الكيبورد إنجليزي (مو عربي) وإن الأرقام 0-9. فعّل "إظهار الكلمة" لتشوف اللي كتبته.':('تعذّر الدخول: '+e.name+' - '+e.message+' | '+diagTxt()))}}
 $('show').onchange=()=>{$('pw').type=$('show').checked?'text':'password'};
