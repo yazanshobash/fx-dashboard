@@ -159,6 +159,10 @@ function viewTrades(){
    ${a.guard?`<div class="warn">⛔ ${a.guard}</div>`:''}</div>
    <h2>صفقات مفتوحة (${a.open.length})</h2>${open||'<div class="box mut">ما في صفقات مفتوحة</div>'}
    <h2>آخر الصفقات المنتهية</h2><div class="box">${rec||'<span class="mut">لا شي بعد</span>'}</div>
+   ${(a.manual&&a.manual.length)?`<h2>✋ صفقاتك اليدوية <small class="mut">منفصلة عن البوت</small></h2><div class="box">${(()=>{const w=a.manual.filter(t=>t.profit>0).length,sm=a.manual.reduce((s,t)=>s+t.profit,0);
+     return `<div class="foot" style="margin:0 0 6px">${a.manual.length} صفقة · رابحة ${w} · المجموع <b class="${sm>0?'up':sm<0?'dn':''}">${sm>0?'+':''}${sm.toFixed(2)}$</b></div>`})()}
+     ${a.manual.map(t=>{let m=[];try{m=JSON.parse(t.matches||'[]')}catch(e){}return `<div class="mini"><span>${t.profit>0?'✅':'❌'} ${nm(t.symbol)} ${t.side===1?'شراء':'بيع'}<br><small class="mut">${t.closed.slice(5,16)} · ${t.reason}${m.length?' · طابق '+m.length+' إشارة':''}</small></span><b class="${t.profit>0?'up':'dn'}">${t.profit>0?'+':''}${t.profit}$</b></div>`}).join('')}
+     <div class="foot">بنقارن دخولاتك بإشارات الاستراتيجيات وقتها. 3 صفقات مو عينة كافية للتعلّم منها.</div></div>`:''}
    <div class="foot">البوت بيفتح هالصفقات لحاله على الحساب التجريبي، فما بدك تعمل فيها شي.</div>`}
 function viewTest(){
   const s=D.shadow; if(!s)return '<div class="box none"><div class="big">🧪 الاختبار لسا ما بدأ</div><p>بيظهر هون أول ما ينحسب أول تقرير.</p></div>';
